@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bibliotheque savoir +</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <nav class="navbar">
+            <a href="#" class="nav-brand" onclick="navigateTo('home'); return false;">
+            <i class="fas fa-book-open"></i>
+            <span>bibliotheque savoir +</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#" data-page="home" class="active"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="#" data-page="catalogue"><i class="fas fa-list"></i> Catalogue</a></li>
+            <li><a href="#" data-page="professeur"><i class="fas fa-chalkboard-user"></i> Espace Prof</a></li>
+            <li><a href="#" data-page="admin"><i class="fas fa-shield-halved"></i> Admin</a></li>
+        </ul>
+
+        <div class="nav-user">
+            <div id="nav-login-btn" style="display: flex; gap: 10px;">
+                <button onclick="navigateTo('login')" style="padding: 8px 20px; background: var(--accent-gold); border: none; border-radius: 8px; color: var(--bg-primary); font-weight: 600; cursor: pointer;">
+                    <i class="fas fa-sign-in-alt"></i> Connexion
+                </button>
+            </div>
+
+            <div id="nav-user-menu" style="display: none; align-items: center; gap: 12px;">
+                <span id="nav-user-name" style="color: var(--text-secondary); font-size: 0.9rem;"></span>
+                <div class="user-avatar" id="nav-user-avatar" onclick="toggleUserMenu()">U</div>
+                <div id="user-dropdown" style="position: absolute; top: 60px; right: 20px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 0; min-width: 180px; box-shadow: var(--shadow); display: none; z-index: 1001;">
+                    <a href="#" onclick="navigateTo('profil'); toggleUserMenu(); return false;" style="display: block; padding: 10px 20px; color: var(--text-secondary); text-decoration: none; transition: var(--transition);">
+                        <i class="fas fa-user"></i> Mon profil
+                    </a>
+                    <a href="#" onclick="handleLogout(); toggleUserMenu(); return false;" style="display: block; padding: 10px 20px; color: var(--danger); text-decoration: none; transition: var(--transition); border-top: 1px solid var(--border-color); margin-top: 5px;">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         PAGE: ACCUEIL
+         ============================================ -->
+    <section id="page-home" class="page-section" style="display: block;">
+        <div class="bg-library bg-home"></div>
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1>bibliotheque savoir +</h1>
+                <p>Accédez à des milliers de ressources pédagogiques et culturelles. Apprenez à votre rythme, où que vous soyez.</p>
+
+                <div class="search-bar">
+                    <input type="text" id="home-search" placeholder="Rechercher un livre, un cours, une vidéo...">
+                    <button onclick="handleSearch()"><i class="fas fa-search"></i> Rechercher</button>
+                </div>
+
+                <div class="quick-categories">
+                    <div class="category-card" data-category="scolaire">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Scolaire</h3>
+                        <p>Remédiation, Bureautique, Formation</p>
+                    </div>
+                    <div class="category-card" data-category="culturelle">
+                        <i class="fas fa-globe"></i>
+                        <h3>Culturelle</h3>
+                        <p>Science, Droit, Romans, Arts</p>
+                    </div>
+                    <div class="category-card" data-category="videos">
+                        <i class="fas fa-play-circle"></i>
+                        <h3>Vidéos & Audios</h3>
+                        <p>Cours en ligne et podcasts</p>
+                    </div>
+                    <div class="category-card" data-category="evaluations">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h3>Évaluations</h3>
+                        <p>Annales et tests interactifs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PAGE: CATALOGUE
+         ============================================ -->
+    <section id="page-catalogue" class="page-section" style="display: none;">
+        <div class="bg-library bg-culturelle"></div>
+
+        <div class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-list"></i> Catalogue complet</h2>
+                <p>Explorez notre collection par catégories et sous-catégories</p>
+            </div>
+
+            <div class="tree-container" id="catalogue-tree">
+                <!-- Arborescence générée par JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PAGE: ESPACE PROFESSEUR
+         ============================================ -->
+    <section id="page-professeur" class="page-section" style="display: none;">
+        <div class="bg-library bg-professeur"></div>
+
+        <div class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-chalkboard-user"></i> Espace Professeur</h2>
+                <p>Ressources pédagogiques réservées et suivi des élèves</p>
+            </div>
+
+            <div class="professor-section">
+                <h3><i class="fas fa-book"></i> Ressources Pédagogiques</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Documents réservés aux enseignants</p>
+                <div id="prof-resources">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+
+            <div class="professor-section">
+                <h3><i class="fas fa-users"></i> Suivi des Élèves</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Progression et activité de vos élèves</p>
+                <div id="prof-students">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PAGE: TABLEAU DE BORD ADMIN
+         ============================================ -->
+    <section id="page-admin" class="page-section" style="display: none;">
+        <div class="bg-library bg-home"></div>
+
+        <div class="admin-dashboard">
+            <div class="section-header">
+                <h2><i class="fas fa-shield-halved"></i> Tableau de Bord Administrateur</h2>
+                <p>Gestion complète de la bibliothèque numérique</p>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-book"></i></div>
+                    <div class="stat-value" id="stat-resources">0</div>
+                    <div class="stat-label">Ressources</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-value" id="stat-users">0</div>
+                    <div class="stat-label">Utilisateurs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-value" id="stat-evaluations">0</div>
+                    <div class="stat-label">Évaluations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-wifi"></i></div>
+                    <div class="stat-value" id="stat-connections">0</div>
+                    <div class="stat-label">Connexions</div>
+                </div>
+            </div>
+
+            <!-- Gestion des ressources -->
+            <div class="professor-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3><i class="fas fa-book"></i> Gestion des Ressources</h3>
+                    <button onclick="showAddResourceForm()" style="padding: 10px 20px; background: var(--accent-gold); border: none; border-radius: 8px; color: var(--bg-primary); font-weight: 600; cursor: pointer;">
+                        <i class="fas fa-plus"></i> Ajouter une ressource
+                    </button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Type</th>
+                                <th>Auteur</th>
+                                <th>Catégorie</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-resources-body">
+                            <!-- Généré par JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Gestion des utilisateurs -->
+            <div class="professor-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3><i class="fas fa-users"></i> Gestion des Membres</h3>
+                    <button onclick="showAddUserForm()" style="padding: 10px 20px; background: var(--accent-gold); border: none; border-radius: 8px; color: var(--bg-primary); font-weight: 600; cursor: pointer;">
+                        <i class="fas fa-plus"></i> Ajouter un membre
+                    </button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Rôle</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-body">
+                            <!-- Généré par JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PAGE: PROFIL
+         ============================================ -->
+    <section id="page-profil" class="page-section" style="display: none;">
+        <div class="bg-library bg-home"></div>
+
+        <div class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-user"></i> Mon Profil</h2>
+            </div>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div style="background: rgba(22,33,62,0.9); border: 1px solid var(--border-color); border-radius: 20px; padding: 40px; text-align: center;">
+                    <div id="profil-avatar" style="width: 100px; height: 100px; border-radius: 50%; background: var(--accent-gold); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: var(--bg-primary); margin: 0 auto 20px;">U</div>
+                    <h3 id="profil-name" style="color: var(--accent-gold); font-size: 1.5rem; margin-bottom: 10px;">Utilisateur</h3>
+                    <p id="profil-email" style="color: var(--text-secondary); margin-bottom: 5px;">email@exemple.com</p>
+                    <p id="profil-role" style="color: var(--text-muted); text-transform: capitalize; margin-bottom: 30px;">eleve</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px;">
+                        <div style="background: rgba(15,15,35,0.5); border-radius: 12px; padding: 20px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: var(--accent-gold);">12</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Ressources lues</div>
+                        </div>
+                        <div style="background: rgba(15,15,35,0.5); border-radius: 12px; padding: 20px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: var(--accent-gold);">5</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Quiz réussis</div>
+                        </div>
+                        <div style="background: rgba(15,15,35,0.5); border-radius: 12px; padding: 20px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: var(--accent-gold);">3</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Badges</div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: left;">
+                        <h4 style="color: var(--accent-gold); margin-bottom: 15px;"><i class="fas fa-medal"></i> Mes Badges</h4>
+                        <div class="badges-container">
+                            <div class="badge-item earned"><i class="fas fa-book-reader"></i> Lecteur assidu</div>
+                            <div class="badge-item earned"><i class="fas fa-star"></i> Évaluateur</div>
+                            <div class="badge-item earned"><i class="fas fa-trophy"></i> Premier quiz</div>
+                            <div class="badge-item"><i class="fas fa-fire"></i> Série de 7 jours</div>
+                            <div class="badge-item"><i class="fas fa-graduation-cap"></i> Expert</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PAGE: CONNEXION
+         ============================================ -->
+    <section id="page-login" class="page-section" style="display: none;">
+        <div class="bg-library bg-login"></div>
+
+        <div class="login-container">
+            <div class="login-box">
+                <h2><i class="fas fa-book-open"></i> Connexion</h2>
+                <p class="subtitle">Accédez à votre bibliothèque numérique</p>
+
+                <form id="login-form">
+                    <div class="role-selector">
+                        <div class="role-option active" data-role="eleve">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Élève</span>
+                        </div>
+                        <div class="role-option" data-role="professeur">
+                            <i class="fas fa-chalkboard-user"></i>
+                            <span>Professeur</span>
+                        </div>
+                        <div class="role-option" data-role="superadmin">
+                            <i class="fas fa-shield-halved"></i>
+                            <span>Admin</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="login-role" value="eleve">
+
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="login-email" placeholder="votre@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Mot de passe</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </form>
+
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">
+                        <i class="fas fa-info-circle"></i> Comptes de démo :<br>
+                        <strong>Admin:</strong> admin@bibliotheque.local / admin123<br>
+                        <strong>Prof:</strong> prof@bibliotheque.local / prof123<br>
+                        <strong>Élève:</strong> jean@bibliotheque.local / eleve123
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MODAL DE RESSOURCES (FENÊTRES)
+         ============================================ -->
+    <div class="modal-overlay" id="resource-modal">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h2 id="modal-title">Matière</h2>
+                <button class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="modal-tabs">
+                <button class="modal-tab active" data-tab="cours">
+                    <i class="fas fa-book"></i> Cours & Livres
+                </button>
+                <button class="modal-tab" data-tab="videos">
+                    <i class="fas fa-play-circle"></i> Vidéos & Audios
+                </button>
+                <button class="modal-tab" data-tab="evaluations">
+                    <i class="fas fa-clipboard-check"></i> Épreuves & Évaluations
+                </button>
+            </div>
+
+            <div class="modal-content" id="modal-content">
+                <!-- Contenu généré par JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
